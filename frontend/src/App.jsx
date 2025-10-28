@@ -5,7 +5,7 @@ import { useAuthStore } from './store/auth'
 import DashboardLayout from './layouts/DashboardLayout'
 import { MenuView, CartView, MyOrders, FeedbackForm, AnnouncementsView } from './pages/student'
 import { OrderManagement, MenuAvailability, ViewFeedback, CreateAnnouncement } from './pages/staff'
-import { MenuManagement, UserManagement, AnalyticsDashboard } from './pages/admin'
+import { MenuManagement, UserManagement, AnalyticsDashboard, FeedbackManagement } from './pages/admin'
 
 function LoginPage() {
 	const { login, loading, error } = useAuthStore()
@@ -23,7 +23,7 @@ function LoginPage() {
 		<div className="min-h-screen flex items-center justify-center p-4">
 			<form onSubmit={onSubmit} className="w-full max-w-sm bg-white shadow p-6 rounded space-y-4">
 				<h1 className="text-2xl font-semibold text-center">Canteen Login</h1>
-				<input name="username" placeholder="Username" className="w-full border p-2 rounded" required />
+				<input name="username" placeholder="VIT Email (e.g., john.doe@vit.edu.in)" className="w-full border p-2 rounded" required />
 				<input name="password" type="password" placeholder="Password" className="w-full border p-2 rounded" required />
 				{error && <p className="text-red-600 text-sm">{error}</p>}
 				<button disabled={loading} className="w-full bg-blue-600 text-white py-2 rounded">{loading ? 'Signing in...' : 'Login'}</button>
@@ -49,7 +49,7 @@ function RegisterPage() {
 		<div className="min-h-screen flex items-center justify-center p-4">
 			<form onSubmit={onSubmit} className="w-full max-w-sm bg-white shadow p-6 rounded space-y-4">
 				<h1 className="text-2xl font-semibold text-center">Register</h1>
-				<input name="username" placeholder="Username" className="w-full border p-2 rounded" required />
+				<input name="username" placeholder="VIT Email (e.g., john.doe@vit.edu.in)" className="w-full border p-2 rounded" required />
 				<input name="password" type="password" placeholder="Password" className="w-full border p-2 rounded" required />
 				<select name="role" className="w-full border p-2 rounded" required>
 					<option value="student">Student</option>
@@ -58,6 +58,7 @@ function RegisterPage() {
 				</select>
 				{error && <p className="text-red-600 text-sm">{error}</p>}
 				<button disabled={loading} className="w-full bg-green-600 text-white py-2 rounded">{loading ? 'Creating...' : 'Register'}</button>
+				<p className="text-xs text-gray-500 text-center">Note: Only VIT email addresses (@vit.edu.in) are allowed</p>
 				<p className="text-sm text-center">Have an account? <Link to="/login" className="text-blue-600">Login</Link></p>
 			</form>
 		</div>
@@ -158,6 +159,7 @@ export default function App() {
 					<Route path="/admin/menu" element={<MenuManagement />} />
 					<Route path="/admin/users" element={<UserManagement />} />
 					<Route path="/admin/analytics" element={<AnalyticsDashboard />} />
+					<Route path="/admin/feedback" element={<FeedbackManagement />} />
 				</Route>
 			</Route>
 

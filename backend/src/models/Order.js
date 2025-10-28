@@ -12,6 +12,7 @@ const OrderSchema = new mongoose.Schema({
 	items: { type: [OrderItemSchema], default: [] },
 	totalPrice: { type: Number, required: true, min: 0 },
 	status: { type: String, enum: ['placed', 'preparing', 'prepared', 'delivered'], default: 'placed' },
+	invoiceGenerated: { type: Boolean, default: false },
 	createdAt: { type: Date, default: Date.now },
 });
 

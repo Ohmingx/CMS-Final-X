@@ -46,11 +46,11 @@ export default function DashboardLayout() {
 	const colors = getRoleColors()
 	
 	return (
-		<div className={`min-h-screen ${colors.bg}`}>
+		<div className={`min-h-screen ${colors.bg} flex flex-col`}>
 			<Navbar />
-			<div className="flex">
-				<aside className={`w-64 ${colors.sidebar} shadow-lg`}>
-					<div className="p-6">
+			<div className="flex flex-1">
+				<aside className={`w-64 ${colors.sidebar} shadow-lg flex-shrink-0`}>
+					<div className="p-6 h-full">
 						<div className="mb-6">
 							<h2 className="text-white text-lg font-bold capitalize">{role} Dashboard</h2>
 							<p className="text-blue-100 text-sm">Welcome back, {user?.username}</p>
@@ -104,11 +104,14 @@ export default function DashboardLayout() {
 								<Link className="flex items-center text-white hover:bg-purple-500 px-3 py-2 rounded-lg transition-colors" to="/admin/analytics">
 									<span className="mr-3">📊</span> Analytics
 								</Link>
+								<Link className="flex items-center text-white hover:bg-purple-500 px-3 py-2 rounded-lg transition-colors" to="/admin/feedback">
+									<span className="mr-3">💬</span> Feedback Management
+								</Link>
 							</div>
 						)}
 					</div>
 				</aside>
-				<main className="flex-1 p-6">
+				<main className="flex-1 p-6 overflow-auto">
 					<Outlet />
 				</main>
 			</div>

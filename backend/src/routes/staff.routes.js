@@ -2,11 +2,31 @@ const express = require('express');
 const { authenticate, authorizeRoles } = require('../middleware/auth');
 const MenuItem = require('../models/MenuItem');
 const Order = require('../models/Order');
+const Feedback = require('../models/Feedback');
 
 const router = express.Router();
 
 // All staff routes require staff role
 router.use(authenticate, authorizeRoles('staff'));
+
+// GET /feedback - get all feedback for staff
+router.get('/feedback', async (_req, res) => {
+	try {
+		const feedbacks = await Feedback.find({}).populate('studentId', 'username').populate('orderId', 'items totalPrice').sort({ createdAt: -1 });
+		const formattedFeedbacks = feedbacks.map(f => ({
+			...f.toObject(),
+			studentName: f.studentId?.username || 'Anonymous',
+			orderDetails: f.orderId ? {
+				orderId: f.orderId._id,
+				items: f.orderId.items,
+				totalPrice: f.orderId.totalPrice
+			} : null
+		}));
+		return res.json({ feedbacks: formattedFeedbacks });
+	} catch (err) {
+		return res.status(500).json({ message: 'Server error' });
+	}
+});
 
 // GET /menu/all - get all menu items (including unavailable)
 router.get('/menu/all', async (_req, res) => {

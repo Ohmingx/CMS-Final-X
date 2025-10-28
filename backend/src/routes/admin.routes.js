@@ -3,6 +3,8 @@ const { authenticate, authorizeRoles } = require('../middleware/auth');
 const MenuItem = require('../models/MenuItem');
 const User = require('../models/User');
 const Order = require('../models/Order');
+const Feedback = require('../models/Feedback');
+const Announcement = require('../models/Announcement');
 
 const router = express.Router();
 
@@ -94,6 +96,56 @@ router.get('/analytics', async (_req, res) => {
 		const dailyRevenue = todayOrders.reduce((sum, o) => sum + (o.totalPrice || 0), 0);
 		const totalOrders = await Order.countDocuments({});
 		return res.json({ dailyRevenue, totalOrders, todayOrders: todayOrders.length });
+	} catch (err) {
+		return res.status(500).json({ message: 'Server error' });
+	}
+});
+
+// GET /feedback - get all feedback
+router.get('/feedback', async (_req, res) => {
+	try {
+		const feedbacks = await Feedback.find({}).populate('studentId', 'username').sort({ createdAt: -1 });
+		const formattedFeedbacks = feedbacks.map(f => ({
+			...f.toObject(),
+			studentName: f.studentId?.username || 'Anonymous'
+		}));
+		return res.json({ feedbacks: formattedFeedbacks });
+	} catch (err) {
+		return res.status(500).json({ message: 'Server error' });
+	}
+});
+
+// DELETE /feedback/:id
+router.delete('/feedback/:id', async (req, res) => {
+	try {
+		const feedback = await Feedback.findByIdAndDelete(req.params.id);
+		if (!feedback) return res.status(404).json({ message: 'Not found' });
+		return res.json({ success: true });
+	} catch (err) {
+		return res.status(500).json({ message: 'Server error' });
+	}
+});
+
+// GET /announcements - get all announcements
+router.get('/announcements', async (_req, res) => {
+	try {
+		const announcements = await Announcement.find({}).populate('authorId', 'username').sort({ createdAt: -1 });
+		const formattedAnnouncements = announcements.map(a => ({
+			...a.toObject(),
+			authorName: a.authorId?.username || 'Staff'
+		}));
+		return res.json({ announcements: formattedAnnouncements });
+	} catch (err) {
+		return res.status(500).json({ message: 'Server error' });
+	}
+});
+
+// DELETE /announcements/:id
+router.delete('/announcements/:id', async (req, res) => {
+	try {
+		const announcement = await Announcement.findByIdAndDelete(req.params.id);
+		if (!announcement) return res.status(404).json({ message: 'Not found' });
+		return res.json({ success: true });
 	} catch (err) {
 		return res.status(500).json({ message: 'Server error' });
 	}

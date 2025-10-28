@@ -19,6 +19,12 @@ router.post('/register', async (req, res) => {
 		const { username, password, role } = req.body;
 		if (!username || !password || !role) return res.status(400).json({ message: 'Missing fields' });
 		if (!['student', 'staff', 'admin'].includes(role)) return res.status(400).json({ message: 'Invalid role' });
+		
+		// Validate email format
+		if (!username.endsWith('@vit.edu.in')) {
+			return res.status(400).json({ message: 'Username must be a VIT email address ending with @vit.edu.in' });
+		}
+		
 		const existing = await User.findOne({ username });
 		if (existing) return res.status(409).json({ message: 'Username taken' });
 		const user = await User.create({ username, password, role });
@@ -34,6 +40,12 @@ router.post('/login', async (req, res) => {
 	try {
 		const { username, password } = req.body;
 		if (!username || !password) return res.status(400).json({ message: 'Missing fields' });
+		
+		// Validate email format
+		if (!username.endsWith('@vit.edu.in')) {
+			return res.status(400).json({ message: 'Username must be a VIT email address ending with @vit.edu.in' });
+		}
+		
 		const user = await User.findOne({ username });
 		if (!user) return res.status(401).json({ message: 'Invalid credentials' });
 		const ok = await user.comparePassword(password);
